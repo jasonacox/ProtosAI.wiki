@@ -31,26 +31,27 @@ In neural nets, the collection of Neurons are structured as layers.
 
 Building upon the biological and mathematical representation of the neuron, the Transformer architecture has emerged as a game-changer in the field of natural language processing. The transformer has given rise to the GenAI movement, a new era of artificial intelligence that is transforming industries and redefining the boundaries of human-machine collaboration.
 
-The Transformer architecture was first introduced in the groundbreaking paper "[Attention is All You Need](https://arxiv.org/pdf/1706.03762v1)" by Vaswani et al. in 2017. This seminal work proposed a novel approach to sequence-to-sequence learning, which revolutionized the field of natural language processing (NLP) and beyond. The authors challenged the traditional encoder-decoder architecture, which relied on recurrent neural networks (RNNs) or convolutional neural networks (CNNs) to process sequential data. Instead, they proposed a purely attention-based model, where the encoder and decoder are composed of identical layers, and the attention mechanism is used to weigh the importance of different input elements when computing the output.
-
-### Illustration
-
 <img width="706" alt="Transformers" src="https://github.com/user-attachments/assets/f03692ed-7b3b-484f-b41b-b221376cd5a0">
 
 Source : https://www.coursera.org/learn/generative-ai-with-llms
 
-The Transformer architecture relies on self-attention, a mechanism that allows the model to attend to different parts of the input sequence simultaneously and weigh their importance. This is achieved through a series of linear transformations, which compute the attention weights, and a softmax function, which normalizes these weights to ensure they sum to 1. The attention weights are then used to compute the weighted sum of the input elements, which is used as input to the next layer. This process is repeated multiple times, allowing the model to capture long-range dependencies and contextual relationships in the input sequence. The Transformer architecture has since become a cornerstone of modern NLP, and its variants have been applied to a wide range of tasks, including machine translation, text classification, and question answering.
+The Transformer architecture was first introduced in the groundbreaking paper "[Attention is All You Need](https://arxiv.org/pdf/1706.03762v1)" by Vaswani et al. in 2017. This seminal work proposed a novel approach to sequence-to-sequence learning, which revolutionized the field of natural language processing (NLP) and beyond. The authors challenged the traditional encoder-decoder architecture, which relied on recurrent neural networks (RNNs) or convolutional neural networks (CNNs) to process sequential data. Instead, they proposed a purely attention-based model, where the encoder and decoder are composed of identical layers, and the attention mechanism is used to weigh the importance of different input elements when computing the output.
 
+![animal_](https://github.com/user-attachments/assets/20aeade6-b261-4f82-a818-bf2ed005dd6e)
+
+The Transformer architecture relies on self-attention, a mechanism that allows the model to attend to different parts of the input sequence simultaneously and weigh their importance. This is achieved through a series of linear transformations, which compute the attention weights, and a softmax function, which normalizes these weights to ensure they sum to 1. The attention weights are then used to compute the weighted sum of the input elements, which is used as input to the next layer. This process is repeated multiple times, allowing the model to capture long-range dependencies and contextual relationships in the input sequence. The Transformer architecture has since become a cornerstone of modern NLP, and its variants have been applied to a wide range of tasks, including machine translation, text classification, and question answering.
 
 ## Large Language Models
 
-Large language models (LLMs) are a type of neural network designed to process and generate human-like language. They are trained on a large corpus of data (like the internet). The precursor to LLMs was the development of recurrent neural networks (RNNs) and long short-term memory (LSTM) networks, which were capable of processing sequential data, such as text. However, these early models were limited in their ability to capture long-range dependencies and contextual relationships in language.
+You have likely used ChatGPT and interacted with other Large language models (LLMs) that provide a very natural and human conversational interface. They are impressive and are at the root of the current Generative AI investment and excitement. But how did we get here? What is under the hood of these human-like conversational wonders?
 
-The turning point came with the introduction of the Transformer architecture, which, as we discussed earlier, relies on self-attention mechanisms to weigh the importance of different input elements. This allowed for the development of more powerful and efficient language models, which could process and generate large amounts of text.
+First, if we look back, we see the precursors of LLMs. After the first experiments with neural networks was the development of recurrent neural networks (RNNs) and long short-term memory (LSTM) networks. They were capable of processing sequential data, such as text. However, these early models were limited in their ability to capture long-range dependencies and contextual relationships in language.
 
-One of the key factors that contributed to the emergence of LLMs was the availability of large-scale datasets, such as the Common Crawl corpus, which contains over 10 billion web pages. These datasets provided the necessary training data for LLMs to learn from and improve their language understanding and generation capabilities.
+The turning point came with the introduction of the Transformer architecture, which, as we discussed earlier. This new model relies on self-attention mechanisms to weigh the importance of different input elements. This allowed for the development of more powerful and efficient language models, which could process and generate large amounts of text.
 
-The first large language model, BERT (Bidirectional Encoder Representations from Transformers), was introduced in 2018 by Google researchers. BERT was trained on a massive dataset of 3.3 billion parameters and achieved state-of-the-art results on a range of NLP tasks, including question answering, sentiment analysis, and language translation. Since then, a flurry of LLMs have been developed, including RoBERTa, XLNet, and T5, each with its own unique architecture and training objectives. These models have been shown to be capable of generating coherent and contextually relevant text, and have been applied to a wide range of applications, including chatbots, language translation, and text summarization.
+However, that alone would not have been enough to get to the current state of chatbots we see today.  One of the key factors that contributed to the emergence of LLMs was the availability of extremely large-scale datasets, such as the Common Crawl corpus, which contains over 10 billion web pages. These datasets provided the necessary training data for LLMs to learn from and improve their language understanding and generation capabilities.
+
+The first large language model, BERT (Bidirectional Encoder Representations from Transformers), was introduced in 2018 by Google researchers. BERT was trained on a massive dataset of 3.3 billion words and achieved state-of-the-art results on a range of NLP tasks, including question answering, sentiment analysis, and language translation. Since then, a flurry of LLMs have been developed, including RoBERTa, XLNet, T5, and GPT each with its own unique architecture and training objectives.  These models have been shown to be capable of generating coherent and contextually relevant text, and have been applied to a wide range of applications, including chatbots, language translation, and text summarization.
 
 ![image](https://github.com/user-attachments/assets/f722b1ba-4660-4782-8ece-aa422bea8a7c)
 
@@ -74,7 +75,7 @@ Here's a simple example to illustrate this:
 
 Suppose we have a neuron with two inputs, x1 and x2, and a single output, y. The output of the neuron is a linear combination of the inputs, weighted by the parameters w1 and w2, and biased by the parameter b:
 
-y = w1*x1 + w2*x2 + b
+    y = w1*x1 + w2*x2 + b
 
 During training, the parameters w1, w2, and b are adjusted to minimize the error between the model's predictions and the true labels. The parameters are learned through backpropagation, which involves computing the gradient of the loss function with respect to each parameter and adjusting the parameter values accordingly. For LLMs, the parameters are typically learned through a process called _stochastic gradient descent (SGD)_, which involves computing the gradient of the loss function with respect to each parameter and adjusting the parameter values accordingly. The parameters are adjusted multiple times, with the model learning to adjust its parameters to minimize the error between its predictions and the training target.
 
@@ -122,6 +123,41 @@ Finally, we apply the softmax function to get the normalized probabilities:
     = [0.205, 0.056, 0.739]
 
 The resulting probabilities sum to 1 and are non-negative, which is a requirement for probabilities.
+
+### Loss Function
+
+The loss function, also known as the cost function or objective function, is a mathematical function that measures the difference between the model's predictions and the actual values. It is a key component of the machine learning process, as it helps to evaluate the performance of the model and guide the optimization process.
+
+The loss function is typically defined as a function of the model's predictions and the actual values, and it is used to calculate the error or difference between the two. The goal of the loss function is to minimize the error or difference between the model's predictions and the actual values.
+
+Common types of loss functions include:
+
+1. **Mean Squared Error (MSE)**: This loss function calculates the average squared difference between the model's predictions and the actual values.
+2. **Mean Absolute Error (MAE)**: This loss function calculates the average absolute difference between the model's predictions and the actual values.
+3. **Cross-Entropy Loss**: This loss function is commonly used in classification problems, and it calculates the difference between the model's predictions and the actual labels.
+4. **Binary Cross-Entropy Loss**: This loss function is a variant of the cross-entropy loss function, and it is used in binary classification problems.
+5. **Categorical Cross-Entropy Loss**: This loss function is a variant of the cross-entropy loss function, and it is used in multi-class classification problems.
+
+The loss function is typically used in conjunction with an optimization algorithm, such as stochastic gradient descent (SGD), to minimize the error or difference between the model's predictions and the actual values.
+
+Here is an example of a loss function in Python:
+```python
+import numpy as np
+
+def mean_squared_error(y_true, y_pred):
+    return np.mean((y_true - y_pred) ** 2)
+```
+In this example, the `mean_squared_error` function calculates the mean squared difference between the model's predictions (`y_pred`) and the actual values (`y_true`).
+
+The loss function is an important component of the machine learning process, as it helps to evaluate the performance of the model and guide the optimization process. By minimizing the loss function, the model can learn to make accurate predictions and improve its performance over time.
+
+Here are some key properties of the loss function:
+
+1. **Differentiability**: The loss function should be differentiable with respect to the model's parameters, so that the optimization algorithm can compute the gradients and update the parameters.
+2. **Non-negativity**: The loss function should be non-negative, so that the model can learn to minimize the error or difference between the predictions and the actual values.
+3. **Zero at the optimal solution**: The loss function should be zero at the optimal solution, so that the model can learn to make accurate predictions and minimize the error or difference between the predictions and the actual values.
+
+By choosing the right loss function and optimizing it using an optimization algorithm, the model can learn to make accurate predictions and improve its performance over time.
 
 ### Temperature
 
