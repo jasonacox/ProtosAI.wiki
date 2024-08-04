@@ -18,14 +18,7 @@ The intricate dance of synaptic connections and neurotransmitters is a key aspec
 
 ![axon from a neuron](https://github.com/user-attachments/assets/62da7697-fc31-4670-a2ef-69c1ae4d2aa9)
 
-Multiple inputs (x) are amplified or attenuated (product) by the synaptic weights (w) before being combined (summed) inside the cell body. The cell itself has a bias (b) that gets added to that resulting signal. This signal is then passed through an activation function (f) to determine if the signal will be passed on to other neurons (output). 
-
-\[ output = \sum_{i} (w_i \cdot x_i) + b \]
-
-where:
-- \( w_i \) are the weights
-- \( x_i \) are the input features
-- \( b \) is the bias term
+Multiple inputs (x) are amplified or attenuated (product) by the synaptic weights (w) before being combined (summed) inside the cell body. The cell itself has a bias (b) that gets added to that resulting signal. This signal is then passed through an activation function (f) to determine if the signal will be passed on to other neurons (output).
 
 ## Layers of Neurons
 
