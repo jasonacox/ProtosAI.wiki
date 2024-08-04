@@ -210,3 +210,7 @@ To sum it up, temperature is a hyperparameter in LLMs that controls the level of
 * Stanford University [CS231n:](https://cs231n.github.io/convolutional-networks/) Deep Learning for Computer Vision
 * [The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/) by [Jay Alammar](https://jalammar.github.io/)
 * [Introduction to LLMs and Generative AI](ttps://www.coursera.org/learn/generative-ai-with-llms) by Coursera
+
+## Illustrations
+
+<img width="640" alt="image" src="https://github.com/user-attachments/assets/0e843fe1-a331-4330-b349-025dce1a34a0">
