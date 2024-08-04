@@ -4,7 +4,7 @@ Neural networks, a fundamental component of artificial intelligence, have revolu
 
 ## Biological Neuron
 
-<img width="686" alt="image" src="https://github.com/user-attachments/assets/e4f0aa71-c3e7-46f4-ad3d-1228a35ee987">
+<img width="640" alt="image" src="https://github.com/user-attachments/assets/483305da-6c02-4532-8522-255f64b38093">
 
 Signals in the brain travel along the axon and connect to the dendrites through a synaptic connection.
 
