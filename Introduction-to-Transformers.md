@@ -18,13 +18,38 @@ The intricate dance of synaptic connections and neurotransmitters is a key aspec
 
 ![axon from a neuron](https://github.com/user-attachments/assets/62da7697-fc31-4670-a2ef-69c1ae4d2aa9)
 
-Multiple inputs (x) are amplified or attenuated (product) by the synaptic weights (w) before being combined (summed) inside the cell body. The cell itself has a bias (b) that gets added to that resulting signal. This signal is then passed through an activation function (f) to determine if the signal will be passed on to other neurons (output).
+Multiple inputs (x) are amplified or attenuated (product) by the synaptic weights (w) before being combined (summed) inside the cell body. The cell itself has a bias (b) that gets added to that resulting signal. This signal is then passed through an activation function (f) to determine if the signal will be passed on to other neurons (output). Activation functions in neural networks introduce non-linearity, enabling the network to learn complex patterns. Common activation functions include ReLU, Sigmoid, Tanh, and Softmax. The hyperbolic tangent (`tanh()`) provides a zero-centered output and smooth gradient and is often used in hidden layers of a neural net. Softmax is often used in the output layer of a neural net.
 
-## Layers of Neurons
+## Neural Networks
 
 ![output layer](https://github.com/user-attachments/assets/50033790-4164-4154-8062-aaeef0d56df6)
 
-In neural nets, the collection of Neurons are structured as layers. 
+A neural network (NN), also known as an artificial neural network (ANN), is a computational model inspired by the structure and function of the human brain. It consists of interconnected neurons or nodes, organized into layers. 
+
+* Input Layer: The first layer, which receives the input data. Each neuron in this layer corresponds to one feature of the input data.
+* Hidden Layers: Intermediate layers between the input and output layers. They perform computations and extract features from the input. 
+* Output Layer: The final layer, which produces the output of the network. The number of neurons in this layer corresponds to the number of desired output values.
+
+### How a Neural Network Works
+
+1. Forward Propagation
+- Input data is fed into the input layer.
+- The data is then passed through each layer, from input to hidden to output.
+- At each neuron, the input data is multiplied by the corresponding weights, added to the bias, and passed through the activation function to produce the output.
+- This process continues until the data reaches the output layer, producing the final output of the network.
+
+2. Loss Function
+- A function that measures the difference between the predicted output and the actual target values.
+- Common loss functions include Mean Squared Error (MSE) for regression tasks and Cross-Entropy Loss for classification tasks.
+
+3. Backpropagation
+- The process of adjusting weights and biases to minimize the loss.
+- Involves calculating the gradient of the loss function with respect to each weight and bias using the chain rule.
+- The gradients are then used to update the weights and biases in the opposite direction of the gradient, a process known as gradient descent.
+
+4. Training
+- The process of repeatedly performing forward propagation and backpropagation over many iterations, adjusting the weights and biases each time to minimize the loss.
+- Training continues until the loss converges to a minimum value or a specified number of iterations (epochs) is reached.
 
 
 ## Transformer Architecture
@@ -34,6 +59,8 @@ Building upon the biological and mathematical representation of the neuron, the 
 <img width="706" alt="Transformers" src="https://github.com/user-attachments/assets/f03692ed-7b3b-484f-b41b-b221376cd5a0">
 
 Source : https://www.coursera.org/learn/generative-ai-with-llms
+
+<img width="485" alt="image" src="https://github.com/user-attachments/assets/d1a81768-1a62-4d86-b48b-51c27ca80aa7">
 
 The Transformer architecture was first introduced in the groundbreaking paper "[Attention is All You Need](https://arxiv.org/pdf/1706.03762v1)" by Vaswani et al. in 2017. This seminal work proposed a novel approach to sequence-to-sequence learning, which revolutionized the field of natural language processing (NLP) and beyond. The authors challenged the traditional encoder-decoder architecture, which relied on recurrent neural networks (RNNs) or convolutional neural networks (CNNs) to process sequential data. Instead, they proposed a purely attention-based model, where the encoder and decoder are composed of identical layers, and the attention mechanism is used to weigh the importance of different input elements when computing the output.
 
