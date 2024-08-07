@@ -97,5 +97,118 @@ Retrieval-Augmented Generation (RAG) is a method that combines the strengths of 
 
 <img width="1098" alt="image" src="https://github.com/user-attachments/assets/8125d6c8-6a41-4896-aaec-e45f16faa8bf">
 
+## Encode Documents into Vector DB
 
+```python
+import os
+import re
+import string
+from html import unescape
+import uuid
+import httpx
+import chromadb
+from chromadb.config import Settings
 
+# ChromaDB Configuration Settings for Data
+print("ChromaDB starting...")
+DIR = "."
+DB_PATH = os.path.join(DIR, 'data')
+chroma_client = chromadb.PersistentClient(path=DB_PATH, settings=Settings(allow_reset=True, anonymized_telemetry=False))
+sample_collection = chroma_client.get_or_create_collection(name="jasonacox")
+
+# Initialize arrays
+documents = []
+metadatas = []
+ids = []
+
+# Read in blog data from jasonacox.com
+tag_re = re.compile('<.*?>') # regex to remove html tags
+feed = "https://www.jasonacox.com/wordpress/feed/json"
+print(f"Pulling blog json feed content from {feed}...")
+data = httpx.get(feed, timeout=None).json()
+print(f"Size: {len(data['items'])}")
+
+# Loop to read in all articles - ignore any errors
+print("Indexing blog articles...")
+n = 1
+for item in data["items"]:
+    uid = str(uuid.uuid1().int)[:32]
+    title = item["title"]
+    url = item["url"]
+    meta = {'title': title, 'url': url}
+    body = tag_re.sub('', item["content_html"])
+    body = unescape(body)
+    body = ''.join(char for char in body if char in string.printable)
+    documents.append(body)
+    metadatas.append(meta)
+    ids.append(uid)
+    n = n + 1
+print(f"Loaded {len(documents)} documents")
+
+# Add vectors to collection
+sample_collection.add(documents=documents, metadatas=metadatas, ids=ids)
+print(sample_collection)
+
+# Query the collection - TEST
+prompt = "Give me some facts about solar in California."
+query_result = sample_collection.query(query_texts=prompt, n_results=5)
+print(len(query_result['metadatas'][0]))
+
+docs = []
+print("")
+print("Prompt: " + prompt)
+print(f"Top {5} Documents found:")
+# Print Titles and Concatenate Documents
+x = 0
+for result in query_result['metadatas'][0]:
+    print(" * " + result['title'])
+    doc = {
+        'title': result['title'],
+        'text': query_result['documents'][0][x]
+    }
+    docs.append(doc)
+    x += 1
+
+context_str = "\n".join([f"{doc['title']}\n{doc['text']}" for doc in docs])
+```
+
+Output:
+
+```
+Prompt: Give me some facts about solar in California.
+Top 5 Documents found:
+ * California Solar and Net Metering
+ * 23.5 Degrees
+ * An Ocean of Science
+ * Halfway Out of the Dark
+ * Dog Days of Summer
+```
+
+## Use LLM to Provide NL Answer
+
+```python
+prompt = "Give me some facts about solar."
+rag = f"""You are an assistant for question-answering tasks. Use the following pieces of retrieved context to answer the question. 
+If you don't know the answer, just say that you don't know. Back up your answer using facts from the following context.
+Context: {context_str}
+Question: {prompt}
+Answer:
+"""
+
+import openai
+api_key = "API_KEY"
+base_url = "http://localhost:8000/v1"
+model = "meta-llama/Meta-Llama-3.1-8B-Instruct"
+
+llm = openai.OpenAI(api_key=api_key, base_url=base_url)
+response = llm.chat.completions.create(
+    model=model,
+    max_tokens=2000,
+    stream=False,
+    temperature=0.0,
+    messages=[{"role": "user", "content": rag}],
+)
+# Print the answer
+print("LLM:")
+print(response.choices[0].message.content)
+```
