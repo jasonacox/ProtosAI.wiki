@@ -68,6 +68,10 @@ The Transformer architecture relies on self-attention, a mechanism that allows t
 
 ![animal_](https://github.com/user-attachments/assets/20aeade6-b261-4f82-a818-bf2ed005dd6e)
 
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/c5ff56ca-f985-4c92-9588-c845b05fbf7f">
+
+Source: Visualizing Attention, a Transformer's Heart - https://www.3blue1brown.com/lessons/attention
+
 ## Large Language Models
 
 You have likely used ChatGPT and interacted with other Large language models (LLMs) that provide a very natural and human conversational interface. They are impressive and are at the root of the current Generative AI investment and excitement. But how did we get here? What is under the hood of these human-like conversational wonders?
