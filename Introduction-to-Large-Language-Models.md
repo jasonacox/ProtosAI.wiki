@@ -1,6 +1,12 @@
+# Generative Artificial Intelligence
+
+ChatGPT, Claude, Gemini, and CoPilot are all amazing examples of Generative AI technology powered by Large Language Models. But how does it actually work? Let's take a deep dive look behind the scenes and into the code of this amazing new technology.
+
+<img width="445" alt="image" src="https://github.com/user-attachments/assets/67aafa9c-9711-4428-91ab-cdeb4151d047">
+
 # Neural Networks
 
-Neural networks, a fundamental component of artificial intelligence, have revolutionized the way machines process and understand complex data. Inspired by the human brain's intricate network of neurons, these algorithms have enabled computers to learn from experience, recognize patterns, and make predictions with unprecedented accuracy. 
+Let's go back to the very beginning. Neural networks. They are a fundamental component of artificial intelligence.  They have revolutionized the way machines process and understand complex data. Inspired by the human brain's intricate network of neurons, these algorithms have enabled computers to learn from experience, recognize patterns, and make predictions with unprecedented accuracy. 
 
 ## Biological Neuron
 
