@@ -206,6 +206,8 @@ A Dropout layer is a regularization technique used in training neural networks t
 
 <img width="401" alt="image" src="https://github.com/user-attachments/assets/b2b4f2ba-7479-48fe-8408-bf2998ece7f4">
 
+https://www.cs.toronto.edu/~rsalakhu/papers/srivastava14a.pdf
+
 ### Temperature
 
 Temperature is a hyperparameter in large language models (LLMs) that controls the level of randomness or uncertainty in the model's output. It is a key component in the process of generating text, and it plays a crucial role in determining the quality and diversity of the generated text. In LLMs, temperature is used to control the softmax function, which as we described above is a mathematical function that maps the model's output to a probability distribution over the possible output tokens. The softmax function is used to normalize the output of the model, ensuring that the probabilities sum to 1 and are non-negative.
