@@ -72,7 +72,7 @@ The Transformer architecture was first introduced in the groundbreaking paper "[
 
 The Transformer architecture relies on self-attention, a mechanism that allows the model to attend to different parts of the input sequence simultaneously and weigh their importance. This is achieved through a series of linear transformations, which compute the attention weights, and a softmax function, which normalizes these weights to ensure they sum to 1. The attention weights are then used to compute the weighted sum of the input elements, which is used as input to the next layer. 
 
-<img width="200" alt="image" src="https://github.com/user-attachments/assets/095a6ce2-0102-4aca-a709-c21f58081e17">
+<img width="378" alt="image" src="https://github.com/user-attachments/assets/dd43c2c1-b420-46e6-9feb-c0f84f50ea9c">
 
 This process is repeated multiple times, allowing the model to capture long-range dependencies and contextual relationships in the input sequence. The Transformer architecture has since become a cornerstone of modern NLP, and its variants have been applied to a wide range of tasks, including machine translation, text classification, and question answering.
 
@@ -199,6 +199,12 @@ Here are some key properties of the loss function:
 3. **Zero at the optimal solution**: The loss function should be zero at the optimal solution, so that the model can learn to make accurate predictions and minimize the error or difference between the predictions and the actual values.
 
 By choosing the right loss function and optimizing it using an optimization algorithm, the model can learn to make accurate predictions and improve its performance over time.
+
+### Dropout
+
+A Dropout layer is a regularization technique used in training neural networks to prevent overfitting. It was introduced by Geoffrey Hinton and his collaborators in 2012. Dropout works by randomly “dropping out” (i.e., setting to zero) a fraction of the neurons during each forward pass of the training process. This forces the network to learn more robust features that are not reliant on specific neurons, thereby improving the generalization ability of the model.
+
+<img width="401" alt="image" src="https://github.com/user-attachments/assets/b2b4f2ba-7479-48fe-8408-bf2998ece7f4">
 
 ### Temperature
 
