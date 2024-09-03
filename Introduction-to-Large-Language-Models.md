@@ -270,3 +270,6 @@ To sum it up, temperature is a hyperparameter in LLMs that controls the level of
 
 <img width="640" alt="image" src="https://github.com/user-attachments/assets/a67d80b6-8add-46a5-a269-267e0f3c68f1">
 
+<img width="660" alt="image" src="https://github.com/user-attachments/assets/0aa041d2-b955-4899-b843-493ba191805f">
+
+Source: https://arxiv.org/pdf/2005.14165
