@@ -96,7 +96,10 @@ So how did it do?! After training thorough 25 epochs of the small data, the mode
 
 ## Conclusion
 
-Fine-tuning can help us add facts to our LLMs. While the above example was relatively easy and had good results, it took me a full weekend to get to this point. First, I'm not fast or very clever, so I'll admit that as being part of the delay. But second, need to spend time experimenting and iterating. I first assumed that I just needed to set the number of steps to train, and I picked a huge number which took a long time. It resulted in the model knowing my facts, but it suddenly it's entire world model was focused on TinyLLM and ProtosAI. It couldn't really do much else. That overfitting example will happen if you are not careful.
+Fine-tuning can help us add facts to our LLMs. While the above example was relatively easy and had good results, it took me a full weekend to get to this point. First, I'm not fast or very clever, so I'll admit that as being part of the delay. But second, you will need to spend time experimenting and iterating. For my test, here were a few things I learned:
+
+* I first assumed that I just needed to set the number of steps to train, and I picked a huge number which took a long time. It resulted in the model knowing my facts, but it suddenly it's entire world model was focused on TinyLLM and ProtosAI. It couldn't really do much else. That overfitting example will happen if you are not careful. I finally saw that I could specify epochs and let the Unsloth fine-tuning library compute the optimal number of steps. 
+* Ask more than one question per fact and vary the answer. This allowed the model to be more fluid with it's responses. They held to the fact, but it now takes so liberty in phrasing to better variant questions. 
 
 That's all folks! I hope you had fun on our adventure today. Go out and try it yourself!
 
