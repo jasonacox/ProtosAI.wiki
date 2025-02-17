@@ -17,7 +17,7 @@ Fine-tuning, like pre-training, is about helping the model learn new patterns. I
 
 LoRA works by introducing a new set of weights, called "adapter weights," which are added to the pre-trained model. These adapter weights are used to modify the output of the pre-trained model, allowing it to adapt to just the focused use case (new facts). The adapter weights are learned during fine-tuning, and they are designed to be low-rank, meaning that they have a small number of non-zero elements. This allows the model to adapt to the task without requiring a large number of new parameters.
 
-## Learn New Facts
+## Learn Some New Facts
 
 We are going to examine a specific use case. I want the model to learn a few new facts about some two open source projects I happen to maintain: TinyLLM and ProtosAI (this one). Both of these names are used by others. The model already knows about them, but doesn't know about my projects. Yes, I know, shocking. But this is a perfect example of where we want to tune the model to emphasize the data we want it to deliver. Imagine how useful this could be in steering the model to answer specifically relevant to your domain.
 
