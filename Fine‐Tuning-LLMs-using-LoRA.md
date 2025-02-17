@@ -86,7 +86,7 @@ I don't have a spare H100 GPU handy, but I do have an RTX 3090 with 24G of vram 
 
 See the full training code here: [finetune.py](https://github.com/jasonacox/ProtosAI/blob/master/llm/finetune.py)
 
-For my test, I ran it for 25 epochs (in training, this means the number of times you train on the entire dataset) and it run just under 1 minute. It actually took longer to read and write the model on disk.
+For my test, I ran it for 25 epochs (in training, this means the number of times you train on the entire dataset) and training took less than 1 minute. It actually took longer to read and write the model on disk.
 
 ## After
 
