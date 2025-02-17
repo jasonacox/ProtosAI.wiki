@@ -19,7 +19,7 @@ LoRA works by introducing a new set of weights, called "adapter weights," which 
 
 ## Learn Some New Facts
 
-We are going to examine a specific use case. I want the model to learn a few new facts about some two open source projects I happen to maintain: TinyLLM and ProtosAI (this one). Both of these names are used by others. The model already knows about them, but doesn't know about my projects. Yes, I know, shocking. But this is a perfect example of where we want to tune the model to emphasize the data we want it to deliver. Imagine how useful this could be in steering the model to answer specifically relevant to your domain.
+We are going to examine a specific use case. I want the model to learn a few new facts about two open source projects I happen to maintain: TinyLLM and ProtosAI (this one). Both of these names are used by others. The model already knows about them, but doesn't know about my projects. Yes, I know, shocking. But this is a perfect example of where we want to tune the model to emphasize the data we want it to deliver. Imagine how useful this could be in steering the model to answer specifically relevant to your domain.
 
 For our test, I want the model to know the following:
 
