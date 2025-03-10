@@ -5,3 +5,6 @@
 Neural Networks
 
 <img width="915" alt="image" src="https://github.com/user-attachments/assets/4932aeaf-3364-4151-8c1c-71ac41324521" />
+
+Samples from Paper https://arxiv.org/pdf/2105.05233 - Diffusion Models Beat GANs on Image Synthesis
+<img width="531" alt="image" src="https://github.com/user-attachments/assets/72b85236-33ce-45f4-908e-f2509a8e533d" />
